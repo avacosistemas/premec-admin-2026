@@ -1,0 +1,50 @@
+app-programacion-actividades-timeline {
+    display: block;
+    width: 100%;
+
+    .timeline-table {
+        border-spacing: 0;
+    }
+
+    .sticky-divider {
+        box-shadow: 4px 0 6px -4px rgba(15, 23, 42, 0.14);
+    }
+
+    .timeline-segment {
+        position: absolute;
+        top: 50%;
+        height: 0;
+        transform: translateY(-50%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .timeline-segment-left {
+        left: 0;
+        width: 50%;
+    }
+
+    .timeline-segment-right {
+        left: 50%;
+        width: 50%;
+    }
+
+    .timeline-line-primary {
+        border-top: 2.5px solid #3b82f6;
+    }
+
+    .timeline-line-reprog {
+        border-top: 2.5px dashed #f59e0b;
+    }
+
+    .timeline-row-inactive {
+        opacity: 0.35;
+        filter: grayscale(40%);
+    }
+}
+
+.timeline-multiline-tooltip {
+    white-space: pre-line !important;
+    max-width: 280px !important;
+    line-height: 1.4 !important;
+}

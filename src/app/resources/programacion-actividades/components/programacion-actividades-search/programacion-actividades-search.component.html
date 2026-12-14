@@ -1,0 +1,61 @@
+<mat-expansion-panel
+    class="shadow-none border-b rounded-none dark:bg-transparent z-20"
+    [expanded]="panelOpenState"
+    (opened)="onPanelToggle(true)"
+    (closed)="onPanelToggle(false)">
+
+    <mat-expansion-panel-header class="px-4 sm:px-6">
+        <mat-panel-title class="flex items-center space-x-3">
+            <mat-icon [svgIcon]="'heroicons_outline:calendar-days'"></mat-icon>
+            <span class="font-semibold">{{ 'prog_busqueda_titulo' | translate:i18nName }}</span>
+        </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <form [formGroup]="filterForm" (ngSubmit)="buscar()" class="w-full">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
+            <fwk-autocomplete-desplegable
+                class="w-full"
+                formControlName="tecnico"
+                [config]="tecnicoConfig"
+                [searchTermInterface]="tecnicoSearchTerm">
+            </fwk-autocomplete-desplegable>
+
+            <fwk-custom-datepicker
+                class="w-full"
+                formControlName="fechaDesde"
+                [field]="fechaDesdeField"
+                [errorMessage]="fechaDesdeError">
+            </fwk-custom-datepicker>
+
+            <fwk-custom-datepicker
+                class="w-full"
+                formControlName="fechaHasta"
+                [field]="fechaHastaField"
+                [errorMessage]="fechaHastaError">
+            </fwk-custom-datepicker>
+        </div>
+        <button type="submit" hidden></button>
+    </form>
+
+    <mat-action-row class="p-4 sm:px-6">
+        <div class="flex items-center justify-end w-full space-x-2">
+            <button mat-stroked-button type="button" (click)="limpiar()" [disabled]="loading">
+                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:x-mark'"></mat-icon>
+                <span class="ml-1.5">{{ 'prog_limpiar' | translate:i18nName }}</span>
+            </button>
+
+            <button
+                mat-flat-button
+                color="accent"
+                type="button"
+                (click)="buscar()"
+                [disabled]="filterForm.invalid || hasInvalidDateRange || loading">
+                <mat-progress-spinner *ngIf="loading" [diameter]="20" mode="indeterminate"></mat-progress-spinner>
+                <mat-icon *ngIf="!loading" class="icon-size-5" [svgIcon]="'heroicons_outline:magnifying-glass'"></mat-icon>
+                <span class="ml-1.5" *ngIf="!loading">
+                    {{ 'prog_buscar' | translate:i18nName }}
+                </span>
+            </button>
+        </div>
+    </mat-action-row>
+</mat-expansion-panel>

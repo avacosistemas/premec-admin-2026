@@ -1,0 +1,334 @@
+<mat-card class="overflow-hidden rounded-2xl shadow-sm border border-gray-200/80 dark:border-gray-700/80 bg-white dark:bg-gray-800">
+
+    <div class="hidden md:block overflow-x-auto timeline-scroll-container">
+        <table class="w-full border-collapse timeline-table">
+            <thead>
+                <tr class="bg-slate-50 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-700">
+                    <th
+                        rowspan="2"
+                        class="sticky left-0 z-30 bg-slate-50 dark:bg-gray-900 px-3 lg:px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 border-r border-gray-200 dark:border-gray-700 min-w-[210px] w-[210px] lg:min-w-[260px] lg:w-[260px]">
+                        {{ 'col_actividad_tecnico' | translate:i18nName }}
+                    </th>
+                    <th
+                        rowspan="2"
+                        class="sticky left-[210px] lg:left-[260px] z-30 bg-slate-50 dark:bg-gray-900 px-3 lg:px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 border-r border-gray-200 dark:border-gray-700 min-w-[165px] w-[165px] lg:min-w-[185px] lg:w-[185px] sticky-divider">
+                        {{ 'col_detalle' | translate:i18nName }}
+                    </th>
+                    <th
+                        *ngFor="let group of monthGroups; let last = last"
+                        [attr.colspan]="group.colspan"
+                        class="px-3 py-2 text-left text-xs font-bold tracking-wider text-slate-700 dark:text-slate-200 uppercase"
+                        [class.border-r]="!last"
+                        [class.border-gray-200]="!last"
+                        [class.dark:border-gray-700]="!last">
+                        <span>{{ group.label }}</span>
+                        <span class="text-slate-400 dark:text-slate-500 font-semibold ml-1.5">
+                            · {{ 'timeline_dias_cronograma' | translate:i18nName }}
+                        </span>
+                    </th>
+                </tr>
+
+                <tr class="bg-slate-50/80 dark:bg-gray-900/60 border-b border-gray-200 dark:border-gray-700">
+                    <th
+                        *ngFor="let day of days; trackBy: trackByDay"
+                        class="py-2 px-1 text-center min-w-[44px] w-[44px] lg:min-w-[46px] lg:w-[46px] border-r border-gray-100 dark:border-gray-800 last:border-r-0"
+                        [ngClass]="{ 'bg-slate-100/80 dark:bg-gray-800/80': day.isWeekend }">
+                        <div class="text-xs font-bold text-slate-700 dark:text-slate-200 leading-tight">
+                            {{ day.dayNumber }}
+                        </div>
+                        <div class="text-[10px] font-medium uppercase text-slate-400 dark:text-slate-500 leading-tight mt-0.5">
+                            {{ day.weekday }}
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <ng-container *ngFor="let act of actividades; trackBy: trackByActivity">
+                    <tr
+                        *ngFor="let det of act.detalles; let detIndex = index; let firstDet = first; let lastDet = last"
+                        class="group transition-colors hover:bg-slate-50/70 dark:hover:bg-gray-700/30"
+                        [ngClass]="{
+                            'border-b-2 border-b-gray-200 dark:border-b-gray-700': lastDet,
+                            'border-b border-b-gray-100 dark:border-b-gray-800': !lastDet
+                        }">
+
+                        <td
+                            *ngIf="firstDet"
+                            [attr.rowspan]="act.detalles.length"
+                            class="sticky left-0 z-20 bg-white dark:bg-gray-800 px-3 lg:px-4 py-3.5 align-top border-r border-gray-200 dark:border-gray-700 border-l-4 min-w-[210px] w-[210px] lg:min-w-[260px] lg:w-[260px]"
+                            [ngClass]="getGeneralStatusBorderClass(act.estadoGeneral)">
+
+                            <div class="flex flex-col gap-1.5">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <span class="text-xs font-bold font-mono text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-gray-700 px-2 py-0.5 rounded">
+                                        #{{ act.id }}
+                                    </span>
+                                    <span
+                                        class="text-[11px] font-semibold px-2 py-0.5 rounded-full border leading-tight"
+                                        [ngClass]="getProgBadgeClass(act.estadoProgramacion)">
+                                        {{ getProgBadgeKey(act.estadoProgramacion) | translate:i18nName }}
+                                    </span>
+                                </div>
+
+                                <div class="text-sm font-semibold text-gray-800 dark:text-gray-100 leading-snug">
+                                    {{ act.descripcion }}
+                                </div>
+
+                                <div class="flex items-center gap-1.5 pt-0.5 text-xs text-secondary font-medium">
+                                    <mat-icon class="icon-size-4 shrink-0 text-slate-400" svgIcon="heroicons_outline:user"></mat-icon>
+                                    <span class="truncate">{{ act.tecnico.nombre }}</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="sticky left-[210px] lg:left-[260px] z-20 bg-white dark:bg-gray-800 px-3 lg:px-4 py-2.5 align-middle border-r border-gray-200 dark:border-gray-700 min-w-[165px] w-[165px] lg:min-w-[185px] lg:w-[185px] sticky-divider">
+                            <div class="flex items-center justify-between gap-2">
+                                <div
+                                    class="flex items-center gap-2 min-w-0 transition-opacity"
+                                    [ngClass]="{ 'opacity-40': isDetalleInactive(act, detIndex) }">
+                                    <span class="w-2 h-2 rounded-full shrink-0" [ngClass]="getDetalleDotClass(det)"></span>
+                                    <span class="text-xs font-medium text-gray-700 dark:text-gray-200 truncate">
+                                        {{ det.label }}
+                                    </span>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    #infoTooltip="matTooltip"
+                                    (click)="infoTooltip.toggle()"
+                                    class="inline-flex items-center justify-center w-5 h-5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:text-slate-500 dark:hover:text-slate-200 dark:hover:bg-gray-700 transition-colors shrink-0 cursor-help"
+                                    [matTooltip]="getDetalleInfoTooltip(det)"
+                                    matTooltipClass="timeline-multiline-tooltip"
+                                    matTooltipPosition="right"
+                                    aria-label="Información del detalle">
+                                    <mat-icon class="icon-size-4" svgIcon="heroicons_outline:exclamation-circle"></mat-icon>
+                                </button>
+                            </div>
+                        </td>
+
+                        <td
+                            *ngFor="let day of days; trackBy: trackByDay"
+                            class="relative p-0 h-11 min-w-[44px] w-[44px] lg:min-w-[46px] lg:w-[46px] border-r border-gray-100 dark:border-gray-800/80 last:border-r-0 align-middle"
+                            [ngClass]="{ 'bg-slate-50/70 dark:bg-gray-900/30': day.isWeekend }">
+
+                            <ng-container *ngIf="getCellState(det, day) as cell">
+                                <div
+                                    class="relative w-full h-full flex items-center justify-center transition-opacity"
+                                    [ngClass]="{ 'timeline-row-inactive': isDetalleInactive(act, detIndex) }"
+                                    [matTooltip]="cell.tooltip"
+                                    [matTooltipDisabled]="!cell.tooltip"
+                                    matTooltipPosition="above">
+
+                                    <span
+                                        *ngIf="cell.hasLineLeft"
+                                        class="timeline-segment timeline-segment-left"
+                                        [ngClass]="cell.isReschedule ? 'timeline-line-reprog' : 'timeline-line-primary'">
+                                    </span>
+
+                                    <span
+                                        *ngIf="cell.hasLineRight"
+                                        class="timeline-segment timeline-segment-right"
+                                        [ngClass]="cell.isReschedule ? 'timeline-line-reprog' : 'timeline-line-primary'">
+                                    </span>
+
+                                    <div
+                                        *ngIf="cell.isSameDay"
+                                        class="relative z-10 inline-flex items-center gap-0.5 px-1 py-0.5 rounded-full bg-slate-100/90 dark:bg-gray-700/90 border border-slate-200 dark:border-gray-600 shadow-xs">
+                                        <svg class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" viewBox="0 0 16 16" fill="currentColor">
+                                            <polygon points="8,1 15,8 8,15 1,8" />
+                                        </svg>
+                                        <svg class="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" viewBox="0 0 16 16" fill="currentColor">
+                                            <polygon points="3,2 14,8 3,14" />
+                                        </svg>
+                                    </div>
+
+                                    <svg
+                                        *ngIf="cell.isStart && !cell.isSameDay"
+                                        class="relative z-10 w-4 h-4 text-blue-600 dark:text-blue-400 drop-shadow-xs"
+                                        viewBox="0 0 16 16"
+                                        fill="currentColor">
+                                        <polygon points="8,1 15,8 8,15 1,8" />
+                                    </svg>
+
+                                    <svg
+                                        *ngIf="cell.isEnd && !cell.isSameDay"
+                                        class="relative z-10 w-4 h-4 text-amber-500 dark:text-amber-400 drop-shadow-xs"
+                                        viewBox="0 0 16 16"
+                                        fill="currentColor">
+                                        <polygon points="3,2 14,8 3,14" />
+                                    </svg>
+
+                                    <svg
+                                        *ngIf="cell.isFinalized"
+                                        class="relative z-10 w-4 h-4 text-emerald-600 dark:text-emerald-400 drop-shadow-xs"
+                                        viewBox="0 0 16 16"
+                                        fill="currentColor">
+                                        <rect x="2.5" y="2.5" width="11" height="11" rx="2" />
+                                    </svg>
+                                </div>
+                            </ng-container>
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="block md:hidden">
+        <div
+            *ngIf="rango"
+            class="px-4 py-2.5 bg-slate-50 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                {{ 'timeline_dias_cronograma' | translate:i18nName }}
+            </span>
+            <span class="font-semibold text-slate-500 dark:text-slate-400">
+                {{ rango.fechaDesde }} – {{ rango.fechaHasta }}
+            </span>
+        </div>
+
+        <div class="divide-y divide-gray-200 dark:divide-gray-700">
+            <div
+                *ngFor="let act of actividades; trackBy: trackByActivity"
+                class="p-4 border-l-4 bg-white dark:bg-gray-800 flex flex-col gap-3"
+                [ngClass]="getGeneralStatusBorderClass(act.estadoGeneral)">
+
+                <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-xs font-bold font-mono text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-gray-700 px-2 py-0.5 rounded">
+                            #{{ act.id }}
+                        </span>
+                        <span
+                            class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border leading-tight"
+                            [ngClass]="getProgBadgeClass(act.estadoProgramacion)">
+                            {{ getProgBadgeKey(act.estadoProgramacion) | translate:i18nName }}
+                        </span>
+                    </div>
+
+                    <div class="text-sm font-semibold text-gray-800 dark:text-gray-100 leading-snug">
+                        {{ act.descripcion }}
+                    </div>
+
+                    <div class="flex items-center gap-1.5 text-xs text-secondary font-medium">
+                        <mat-icon class="icon-size-4 shrink-0 text-slate-400" svgIcon="heroicons_outline:user"></mat-icon>
+                        <span>{{ act.tecnico.nombre }}</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-700/70">
+                    <div
+                        *ngFor="let det of act.detalles; let detIndex = index"
+                        class="rounded-xl p-2.5 bg-slate-50/90 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700/60 flex flex-col gap-1.5 transition-opacity"
+                        [ngClass]="{ 'timeline-row-inactive': isDetalleInactive(act, detIndex) }">
+
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-2 h-2 rounded-full shrink-0" [ngClass]="getDetalleDotClass(det)"></span>
+                                <span class="text-xs font-semibold text-gray-800 dark:text-gray-100">
+                                    {{ det.label }}
+                                </span>
+                            </div>
+
+                            <div *ngIf="det.tipo !== 'FINALIZADA'" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                                <span class="inline-flex items-center gap-1">
+                                    <svg class="w-3 h-3 text-blue-600 dark:text-blue-400 shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                                        <polygon points="8,1 15,8 8,15 1,8" />
+                                    </svg>
+                                    <span>{{ det.fechaDesde }}</span>
+                                </span>
+                                <span
+                                    class="w-3 border-t-2 inline-block"
+                                    [ngClass]="det.tipo === 'REPROGRAMACION' ? 'border-dashed border-amber-500' : 'border-blue-500'">
+                                </span>
+                                <span class="inline-flex items-center gap-1">
+                                    <svg class="w-3 h-3 text-amber-500 dark:text-amber-400 shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                                        <polygon points="3,2 14,8 3,14" />
+                                    </svg>
+                                    <span>{{ det.fechaHasta }}</span>
+                                </span>
+                            </div>
+
+                            <div *ngIf="det.tipo === 'FINALIZADA'" class="inline-flex items-center gap-1.5 text-[11px] font-semibold">
+                                <ng-container *ngIf="det.fechaFin; else sinFinalizarMobile">
+                                    <svg class="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                                        <rect x="2.5" y="2.5" width="11" height="11" rx="2" />
+                                    </svg>
+                                    <span class="text-emerald-700 dark:text-emerald-400">{{ det.fechaFin }}</span>
+                                </ng-container>
+                                <ng-template #sinFinalizarMobile>
+                                    <span class="text-slate-400 dark:text-slate-500 italic font-medium">
+                                        {{ 'detalle_sin_finalizar' | translate:i18nName }}
+                                    </span>
+                                </ng-template>
+                            </div>
+                        </div>
+
+                        <div *ngIf="det.descripcion" class="text-[11px] text-secondary leading-relaxed pl-4">
+                            {{ det.descripcion }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-4 sm:px-5 py-3.5 bg-slate-50/90 dark:bg-gray-900/60 border-t border-gray-200 dark:border-gray-700 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-x-6 gap-y-3 text-xs">
+        <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2">
+            <span class="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-[11px] w-full sm:w-auto">
+                {{ 'ref_titulo' | translate:i18nName }}:
+            </span>
+
+            <div class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                <svg class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                    <polygon points="8,1 15,8 8,15 1,8" />
+                </svg>
+                <span>{{ 'ref_inicio_prog' | translate:i18nName }}</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                <svg class="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                    <polygon points="3,2 14,8 3,14" />
+                </svg>
+                <span>{{ 'ref_fin_prog' | translate:i18nName }}</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                    <rect x="2.5" y="2.5" width="11" height="11" rx="2" />
+                </svg>
+                <span>{{ 'ref_finalizacion' | translate:i18nName }}</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                <span class="w-5 border-t-2 border-blue-500 inline-block"></span>
+                <span>{{ 'ref_linea_primera' | translate:i18nName }}</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                <span class="w-5 border-t-2 border-dashed border-amber-500 inline-block"></span>
+                <span>{{ 'ref_linea_reprog' | translate:i18nName }}</span>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-gray-200/70 dark:border-gray-700/70">
+            <span class="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-[11px] w-full sm:w-auto">
+                {{ 'ref_estado_borde' | translate:i18nName }}:
+            </span>
+
+            <div class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                <span class="w-1.5 h-3.5 rounded-sm bg-emerald-500 inline-block"></span>
+                <span>{{ 'estado_gral_completada' | translate:i18nName }}</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                <span class="w-1.5 h-3.5 rounded-sm bg-amber-400 inline-block"></span>
+                <span>{{ 'estado_gral_pendiente' | translate:i18nName }}</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                <span class="w-1.5 h-3.5 rounded-sm bg-rose-500 inline-block"></span>
+                <span>{{ 'estado_gral_incumplida' | translate:i18nName }}</span>
+            </div>
+        </div>
+    </div>
+</mat-card>

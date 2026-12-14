@@ -1,0 +1,47 @@
+<app-programacion-actividades-search
+    [tecnicos]="tecnicos"
+    [loading]="loading"
+    [i18nName]="i18nName"
+    [(panelOpenState)]="panelOpenState"
+    [initialFechaDesde]="initialFechaDesde"
+    [initialFechaHasta]="initialFechaHasta"
+    (search)="onSearch($event)"
+    (clear)="onClear()">
+</app-programacion-actividades-search>
+
+<div class="flex flex-col flex-auto min-w-0 w-full h-full bg-gray-50 dark:bg-gray-900 overflow-y-auto">
+    <div class="p-4 sm:p-6 w-full max-w-[1600px] mx-auto flex flex-col gap-6">
+
+        <div *ngIf="loading" class="flex items-center justify-center py-16">
+            <mat-progress-spinner [diameter]="40" mode="indeterminate" color="accent"></mat-progress-spinner>
+        </div>
+
+        <app-programacion-actividades-stats
+            *ngIf="!loading && estadisticas"
+            [stats]="estadisticas"
+            [i18nName]="i18nName">
+        </app-programacion-actividades-stats>
+
+        <app-programacion-actividades-timeline
+            *ngIf="!loading && actividades.length > 0 && rango"
+            [rango]="rango"
+            [actividades]="actividades"
+            [i18nName]="i18nName">
+        </app-programacion-actividades-timeline>
+
+        <div
+            *ngIf="!loading && actividades.length === 0"
+            class="flex flex-col items-center justify-center p-12 text-center bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/80 dark:border-gray-700/80">
+            <mat-icon
+                class="icon-size-16 text-gray-300 dark:text-gray-600 mb-3"
+                svgIcon="heroicons_outline:calendar-days">
+            </mat-icon>
+            <div class="text-xl font-bold text-secondary">
+                {{ 'prog_sin_datos_titulo' | translate:i18nName }}
+            </div>
+            <div class="text-sm text-secondary mt-1">
+                {{ 'prog_sin_datos_desc' | translate:i18nName }}
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,218 @@
+{
+    "ok": null,
+    "status": "OK",
+    "data": [
+        {
+            "id": 4455,
+            "descripcion": "Mantenimiento preventivo",
+            "tecnico": {
+                "id": 1,
+                "nombre": "Diego"
+            },
+            "estadoProgramacion": "BIEN_PROGRAMADA",
+            "estadoGeneral": "COMPLETADA",
+            "detalles": [
+                {
+                    "tipo": "PRIMERA_PROGRAMACION",
+                    "label": "Primer programación",
+                    "descripcion": "Asignación inicial planificada con 4 días hábiles de anticipación.",
+                    "fechaDesde": "02/11/2026",
+                    "fechaHasta": "05/11/2026"
+                },
+                {
+                    "tipo": "REPROGRAMACION",
+                    "label": "Segunda reprogramación",
+                    "descripcion": "Reprogramada por demora en la entrega de filtros de repuesto.",
+                    "fechaDesde": "09/11/2026",
+                    "fechaHasta": "11/11/2026"
+                },
+                {
+                    "tipo": "FINALIZADA",
+                    "label": "Finalizada",
+                    "descripcion": "Mantenimiento completado y validado en planta sin observaciones.",
+                    "fechaFin": "10/11/2026"
+                }
+            ]
+        },
+        {
+            "id": 4458,
+            "descripcion": "Revisión de sistema de lubricación",
+            "tecnico": {
+                "id": 2,
+                "nombre": "Martín"
+            },
+            "estadoProgramacion": "BIEN_PROGRAMADA",
+            "estadoGeneral": "COMPLETADA",
+            "detalles": [
+                {
+                    "tipo": "PRIMERA_PROGRAMACION",
+                    "label": "Primer programación",
+                    "descripcion": "Planificación inicial de lunes 02/11 a viernes 06/11.",
+                    "fechaDesde": "02/11/2026",
+                    "fechaHasta": "06/11/2026"
+                },
+                {
+                    "tipo": "REPROGRAMACION",
+                    "label": "Segunda reprogramación",
+                    "descripcion": "Se acotó dentro del rango original de martes 03/11 a jueves 05/11 por disponibilidad temprana de máquina.",
+                    "fechaDesde": "03/11/2026",
+                    "fechaHasta": "05/11/2026"
+                },
+                {
+                    "tipo": "FINALIZADA",
+                    "label": "Finalizada",
+                    "descripcion": "Sistema revisado y operativo dentro del rango reprogramado.",
+                    "fechaFin": "05/11/2026"
+                }
+            ]
+        },
+        {
+            "id": 4462,
+            "descripcion": "Calibración de sensores hidráulicos",
+            "tecnico": {
+                "id": 2,
+                "nombre": "Martín"
+            },
+            "estadoProgramacion": "BIEN_PROGRAMADA",
+            "estadoGeneral": "COMPLETADA",
+            "detalles": [
+                {
+                    "tipo": "PRIMERA_PROGRAMACION",
+                    "label": "Primer programación",
+                    "descripcion": "Programada según cronograma mensual de calibraciones.",
+                    "fechaDesde": "02/11/2026",
+                    "fechaHasta": "06/11/2026"
+                },
+                {
+                    "tipo": "FINALIZADA",
+                    "label": "Finalizada",
+                    "descripcion": "Sensores calibrados dentro de tolerancia nominal.",
+                    "fechaFin": "06/11/2026"
+                }
+            ]
+        },
+        {
+            "id": 4471,
+            "descripcion": "Reemplazo de válvula principal",
+            "tecnico": {
+                "id": 3,
+                "nombre": "Lucas"
+            },
+            "estadoProgramacion": "DE_PREPO",
+            "estadoGeneral": "PENDIENTE",
+            "detalles": [
+                {
+                    "tipo": "PRIMERA_PROGRAMACION",
+                    "label": "Primer programación",
+                    "descripcion": "Urgencia reportada en turno mañana, asignada el mismo día.",
+                    "fechaDesde": "04/11/2026",
+                    "fechaHasta": "04/11/2026"
+                },
+                {
+                    "tipo": "FINALIZADA",
+                    "label": "Finalizada",
+                    "descripcion": "Pendiente de confirmación de prueba de presión.",
+                    "fechaFin": null
+                }
+            ]
+        },
+        {
+            "id": 4480,
+            "descripcion": "Inspección de tablero eléctrico",
+            "tecnico": {
+                "id": 4,
+                "nombre": "Sofía"
+            },
+            "estadoProgramacion": "MAL_PROGRAMADA",
+            "estadoGeneral": "INCUMPLIDA",
+            "detalles": [
+                {
+                    "tipo": "PRIMERA_PROGRAMACION",
+                    "label": "Primer programación",
+                    "descripcion": "Asignada con menos de 48 hs de anticipación.",
+                    "fechaDesde": "04/11/2026",
+                    "fechaHasta": "06/11/2026"
+                },
+                {
+                    "tipo": "REPROGRAMACION",
+                    "label": "Segunda reprogramación",
+                    "descripcion": "Postergada por corte programado de línea en sector B.",
+                    "fechaDesde": "09/11/2026",
+                    "fechaHasta": "11/11/2026"
+                },
+                {
+                    "tipo": "REPROGRAMACION",
+                    "label": "Tercer reprogramación",
+                    "descripcion": "Reasignada por superposición con parada de emergencia.",
+                    "fechaDesde": "12/11/2026",
+                    "fechaHasta": "13/11/2026"
+                },
+                {
+                    "tipo": "FINALIZADA",
+                    "label": "Finalizada",
+                    "descripcion": "Actividad vencida sin cierre registrado.",
+                    "fechaFin": null
+                }
+            ]
+        },
+        {
+            "id": 4489,
+            "descripcion": "Cambio de rodamientos eje Z",
+            "tecnico": {
+                "id": 1,
+                "nombre": "Diego"
+            },
+            "estadoProgramacion": "BIEN_PROGRAMADA",
+            "estadoGeneral": "PENDIENTE",
+            "detalles": [
+                {
+                    "tipo": "PRIMERA_PROGRAMACION",
+                    "label": "Primer programación",
+                    "descripcion": "Planificada con repuestos reservados en depósito.",
+                    "fechaDesde": "06/11/2026",
+                    "fechaHasta": "10/11/2026"
+                },
+                {
+                    "tipo": "FINALIZADA",
+                    "label": "Finalizada",
+                    "descripcion": "En ejecución, pendiente de cierre técnico.",
+                    "fechaFin": null
+                }
+            ]
+        },
+        {
+            "id": 4494,
+            "descripcion": "Ajuste de presión neumática",
+            "tecnico": {
+                "id": 5,
+                "nombre": "Carolina"
+            },
+            "estadoProgramacion": "MAL_PROGRAMADA",
+            "estadoGeneral": "COMPLETADA",
+            "detalles": [
+                {
+                    "tipo": "PRIMERA_PROGRAMACION",
+                    "label": "Primer programación",
+                    "descripcion": "Programada con 1 día hábil de anticipación.",
+                    "fechaDesde": "10/11/2026",
+                    "fechaHasta": "10/11/2026"
+                },
+                {
+                    "tipo": "REPROGRAMACION",
+                    "label": "Segunda reprogramación",
+                    "descripcion": "Reprogramada por disponibilidad de equipo en turno tarde.",
+                    "fechaDesde": "11/11/2026",
+                    "fechaHasta": "13/11/2026"
+                },
+                {
+                    "tipo": "FINALIZADA",
+                    "label": "Finalizada",
+                    "descripcion": "Presión estabilizada en 6.5 bar y verificada.",
+                    "fechaFin": "13/11/2026"
+                }
+            ]
+        }
+    ],
+    "page": null,
+    "error": null
+}

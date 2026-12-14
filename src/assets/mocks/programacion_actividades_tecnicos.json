@@ -1,0 +1,13 @@
+{
+    "ok": null,
+    "status": "OK",
+    "data": [
+        { "id": 1, "nombre": "Diego" },
+        { "id": 2, "nombre": "Martín" },
+        { "id": 3, "nombre": "Lucas" },
+        { "id": 4, "nombre": "Sofía" },
+        { "id": 5, "nombre": "Carolina" }
+    ],
+    "page": null,
+    "error": null
+}

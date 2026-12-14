@@ -75,6 +75,10 @@ export const CRUD_MODULES: CrudModuleDefinition[] = [
         loader: () => import('app/resources/problema-maquina/problema-maquina.def')
     },
     {
+        path: 'programacion-actividades',
+        loader: () => import('app/resources/programacion-actividades/programacion-actividades.def')
+    },
+    {
         path: 'recibos',
         loader: () => import('app/resources/recibos/recibos.def')
     },
@@ -131,6 +135,7 @@ export async function loadAllCrudDefs(): Promise<CrudDef[]> {
         import('app/resources/novedades_contador/novedades_contador.def'),
         import('app/resources/permiso/permiso.def'),
         import('app/resources/problema-maquina/problema-maquina.def'),
+        import('app/resources/programacion-actividades/programacion-actividades.def'),
         import('app/resources/recibos/recibos.def'),
         import('app/resources/recibos_procesamiento/recibos_procesamiento.def'),
         import('app/resources/reclamo/reclamo.def'),

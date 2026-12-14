@@ -1,0 +1,28 @@
+{
+    "ok": null,
+    "status": "OK",
+    "data": {
+        "cumplimientoFinalizacion": {
+            "porcentaje": 62,
+            "cantidad": 5,
+            "total": 8
+        },
+        "bienProgramadas": {
+            "porcentaje": 68,
+            "cantidad": 17,
+            "total": 25
+        },
+        "malProgramadas": {
+            "porcentaje": 20,
+            "cantidad": 5,
+            "total": 25
+        },
+        "dePrepo": {
+            "porcentaje": 12,
+            "cantidad": 3,
+            "total": 25
+        }
+    },
+    "page": null,
+    "error": null
+}
